@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 :root { --bg:#050705; --panel:#0c120c; --line:#1b261b; --text:#eef3ee; --muted:#9aa79a; --acc:#b2fb92; --acc-ink:#0b1a07; }
 * { box-sizing:border-box; }
 html { -webkit-text-size-adjust:100%; }

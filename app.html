@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krypta Chat laden</title>
+<meta name="description" content="Krypta Chat: Ende-zu-Ende-verschlüsselt, ohne Telefonnummer.">
+<meta name="apple-itunes-app" content="app-id=6754332196">
+<link rel="canonical" href="https://marco-p-keller.github.io/krypta-site/app.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Krypta Chat laden">
+<meta property="og:description" content="Krypta Chat: Ende-zu-Ende-verschlüsselt, ohne Telefonnummer.">
+<meta property="og:url" content="https://marco-p-keller.github.io/krypta-site/app.html">
+<meta property="og:image" content="https://marco-p-keller.github.io/krypta-site/shots/de-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html"><img src="apple-touch-icon.png" alt="" width="32" height="32"><span>Krypta Chat</span></a>
+<nav><a href="privacy.html">Datenschutz</a><a href="support.html">Support</a></nav>
+</div></header>
+<main><section class="hero"><div class="wrap">
+<img class="appicon" src="icon.png" alt="Krypta Chat" width="112" height="112">
+<h1>Krypta Chat</h1>
+<p class="lead" data-en="End-to-end encrypted, no phone number. Disguised as a calculator.">Ende-zu-Ende-verschlüsselt, ohne Telefonnummer. Getarnt als Rechner.</p>
+<div class="actions"><a class="btn" id="as" href="https://apps.apple.com/app/apple-store/id6754332196?pt=126798022&amp;ct=invite&amp;mt=8" data-en="Download on the App Store">Im App Store laden</a><a class="btn ghost" id="gp" href="#" hidden data-en="Get it on Google Play">Bei Google Play laden</a></div>
+<p class="meta" id="soon" hidden data-en="The Android version is coming soon.">Die Android-Version folgt in Kürze.</p>
+</div></section></main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var ct = (q.get('ct') || 'invite').replace(/[^a-z0-9-]/gi, '').slice(0, 40) || 'invite';
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var store = 'https://apps.apple.com/app/apple-store/id6754332196?pt=126798022&ct=' + ct + '&mt=8';
+  var play = '' ? '&referrer=' + encodeURIComponent('utm_source=krypta&utm_campaign=' + ct) : '';
+  if (ios) { location.replace(store); return; }
+  if (android && play) { location.replace(play); return; }
+  document.getElementById('as').href = store;
+  if (play) { var p = document.getElementById('gp'); p.href = play; p.hidden = false; }
+  else if (android) { document.getElementById('soon').hidden = false; }
+  if (!/^de/i.test(navigator.language || '')) {
+    document.documentElement.lang = 'en';
+    document.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.getAttribute('data-en'); });
+  }
+})();
+</script>
+<footer class="foot"><div class="wrap">
+<div class="links"><a href="index.html">Krypta Chat</a><a href="privacy.html">Datenschutz</a><a href="support.html">Support</a><a href="imprint.html">Impressum</a></div>
+<div class="langs" aria-label="Sprache"><a href="index.html" hreflang="de" lang="de" aria-current="true">Deutsch</a> · <a href="en.html" hreflang="en" lang="en">English</a></div>
+<p>© 2026 Connexa GmbH, Sirnach, Schweiz</p>
+</div></footer>
+</body>
+</html>
